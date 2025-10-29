@@ -1,0 +1,57 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+<style>
+    h2, h3 {
+        text-align: center;
+    }
+    
+    a:visited {
+        color: blue;
+    }
+
+    .artist-detail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .artist-detail img, .artist-detail a {
+        text-align: center;
+    }
+
+    .songs {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -10px; 
+        margin-right: -10px;
+    }
+    
+    .song {
+        flex: 0 0 20%;
+        max-width: 20%;
+        box-sizing: border-box;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+</style>
+<h2>{{ artist.name }}</h2>
+<div class="artist-detail">
+    <img src="{{ artist.image }}" alt="{{ artist.name }}" style="width: 200px; height: 200px;">
+    <p>{{ artist.description }}</p>
+    <a href="{{ artist.url }}">Original Site: {{ artist.url }}</a>
+</div>
+
+<h3>Songs by {{ artist.name }}</h3>
+<div class="songs">
+    {% for song in songs %}
+        <div class="song">
+            <img src="{{ song.image }}" alt="{{ song.name }}" style="width: 200px; height: 200px;">
+            <h4><a href="{% url 'song_detail' song.pk %}">{{ song.name }}</a></h4>
+        </div>
+    {% empty %}
+        <p>No songs available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

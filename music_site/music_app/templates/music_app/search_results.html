@@ -1,0 +1,120 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    a:visited {
+        color: blue;
+    }
+
+    p {
+        text-align: center;
+    }
+
+    .search-results {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -10px; 
+        margin-right: -10px;
+    }
+
+    .result {
+        flex: 0 0 20%;
+        max-width: 20%;
+        box-sizing: border-box;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        align-items: center;
+    }
+
+    .basic-elements {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .basic-elements a {
+        margin-left: 5px; 
+        margin-right: 5px; 
+    }
+
+    .page-numbers {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+    
+    .page-numbers a {
+        margin-right: 10px; 
+    }
+
+    .page-numbers span{
+        margin-right: 10px; 
+    }
+
+    .jump-form {
+        display: flex;
+    }
+</style>
+<h2>Search Results for "{{ query }}"</h2>
+<p>Search results: {{ page_obj.paginator.count }} found in {{ search_time }} seconds.</p>
+<div class="search-results">
+    {% for result in page_obj %}
+        <div class="result">
+            <img src="{{ result.image }}" alt="{{ result.name }}" style="width: 200px; height: 200px;">
+            {% if search_type == 'song' %}
+                <h3><a href="{% url 'song_detail' result.pk %}">{{ result.name }}</a></h3>
+            {% else %}
+                <h3><a href="{% url 'artist_detail' result.pk %}">{{ result.name }}</a></h3>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No results found.</p>
+    {% endfor %}
+</div>
+<div class="pagination">
+    <div class="basic-elements">
+        {% if page_obj.has_previous %}
+            <a href="{% url 'search' %}?q={{ query|urlencode }}&type={{ search_type }}&page=1">&laquo; First</a>
+            <a href="{% url 'search' %}?q={{ query|urlencode }}&type={{ search_type }}&page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+        {% if page_obj.has_next %}
+            <a href="{% url 'search' %}?q={{ query|urlencode }}&type={{ search_type }}&page={{ page_obj.next_page_number }}">Next</a>
+            <a href="{% url 'search' %}?q={{ query|urlencode }}&type={{ search_type }}&page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+        {% endif %}
+    </div>
+    <div class="page-numbers">
+        {% for page_number in page_obj.paginator.page_range %}
+            {% if page_number == page_obj.number %}
+                <span class="current-page">{{ page_number }}</span>
+            {% else %}
+                <a href="{% url 'search' %}?q={{ query|urlencode }}&type={{ search_type }}&page={{ page_number }}">{{ page_number }}</a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="jump-form">
+        <form method="get" action="{% url 'search' %}">
+            <input type="hidden" name="q" value="{{ query }}">
+            <input type="hidden" name="type" value="{{ search_type }}">
+            <input type="text" name="page" size="2">
+            <input type="submit" value="Jump">
+        </form>
+    </div>
+</div>
+{% endblock %}

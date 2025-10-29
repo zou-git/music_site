@@ -1,0 +1,108 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    a:visited {
+        color: blue;
+    }
+
+    .song-list {
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: -10px; 
+        margin-right: -10px;
+    }
+    
+    .song {
+        flex: 0 0 20%;
+        max-width: 20%;
+        box-sizing: border-box;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        align-items: center;
+    }
+
+    .basic-elements {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .basic-elements a {
+        margin-left: 5px; 
+        margin-right: 5px; 
+    }
+
+    .page-numbers {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+    
+    .page-numbers a {
+        margin-right: 10px; 
+    }
+
+    .page-numbers span{
+        margin-right: 10px; 
+    }
+
+    .jump-form {
+        display: flex;
+    }
+</style>
+<h2>Songs List</h2>
+<div class="song-list">
+    {% for song in page_obj %}
+        <div class="song">
+            <h3><a href="{% url 'song_detail' song.pk %}">{{ song.name }}</a></h3>
+        </div>
+    {% empty %}
+        <p>No songs available.</p>
+    {% endfor %}
+</div>
+<div class="pagination">
+    <div class="basic-elements">
+        {% if page_obj.has_previous %}
+            <a href="?page=1">&laquo; First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span class="current">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+        </span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+        {% endif %}
+    </div>
+    <div class="page-numbers">
+        {% for page_number in page_obj.paginator.page_range %}
+            {% if page_number == page_obj.number %}
+                <span class="current-page">{{ page_number }}</span>
+            {% else %}
+                <a href="?page={{ page_number }}">{{ page_number }}</a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="jump-form">
+        <form method="get">
+            <input type="text" name="page" size="2">
+            <input type="submit" value="Jump">
+        </form>
+    </div>
+</div>
+{% endblock %}

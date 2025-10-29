@@ -1,0 +1,37 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+<style>
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .search-form {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        width: 100%;
+    }
+    .search-form {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .search-form input[type="text"], .search-form button, .search-form label {
+        margin-right: 10px;
+    }
+    .search-form label {
+        margin-left: 5px;
+    }
+</style>
+<h2>Search</h2>
+<form class="search-form" method="get" action="{% url 'search' %}">
+    <input type="text" name="q" placeholder="Search...">
+    <input type="radio" name="type" value="song" id="song" checked>
+    <label for="song">Song</label>
+    <input type="radio" name="type" value="artist" id="artist">
+    <label for="artist">Artist</label>
+    <button type="submit">Search</button>
+</form>
+{% endblock %}
